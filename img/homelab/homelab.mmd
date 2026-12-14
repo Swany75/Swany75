@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph SRV["Proxmox VE · one LXC per function"]
+    direction LR
+    JF@{ icon: "simple-icons:jellyfin", form: "rounded", label: "Jellyfin · Seerr", pos: "b", h: 40 }
+    ARR@{ icon: "simple-icons:sonarr", form: "rounded", label: "*arr stack", pos: "b", h: 40 }
+    OBS@{ icon: "simple-icons:prometheus", form: "rounded", label: "Prometheus · Grafana", pos: "b", h: 40 }
+    PBS@{ icon: "simple-icons:proxmox", form: "rounded", label: "Proxmox Backup Server", pos: "b", h: 40 }
+  end
+  subgraph MAC["Mac Mini"]
+    HER@{ icon: "mdi:robot-outline", form: "rounded", label: "Hermes · AI agent", pos: "b", h: 40 }
+  end
+  subgraph LAP["laptop"]
+    KUMA@{ icon: "simple-icons:uptimekuma", form: "rounded", label: "Uptime Kuma", pos: "b", h: 40 }
+  end
+  KUMA -.->|checks| SRV
+  HER -.->|read-only| SRV
+  linkStyle 0,1 stroke:#4c7cff,color:#4c7cff

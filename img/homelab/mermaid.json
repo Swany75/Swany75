@@ -1,0 +1,25 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "background": "#0b0f14",
+    "primaryColor": "#121a22",
+    "primaryTextColor": "#e6f1ff",
+    "primaryBorderColor": "#16b290",
+    "lineColor": "#16b290",
+    "secondaryColor": "#121a22",
+    "tertiaryColor": "#0f151c",
+    "clusterBkg": "#0f151c",
+    "clusterBorder": "#2a3846",
+    "titleColor": "#9fb1c1",
+    "edgeLabelBackground": "#0b0f14",
+    "fontFamily": "'Hack Nerd Font Mono', Hack, 'DejaVu Sans Mono', monospace",
+    "fontSize": "14px"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 28,
+    "rankSpacing": 40,
+    "htmlLabels": false,
+    "wrappingWidth": 400
+  }
+}
