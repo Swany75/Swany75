@@ -230,7 +230,6 @@
   <text x="291" y="802" fill="#808080"></text>
   <text x="308" y="802" fill="#949494">with </text>
   <text x="353" y="802" fill="#d7af87">swany@github</text>
-  <polyline points="491,790 497,796.5 491,803" fill="none" stroke="#5fd700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="cur" x="508" y="788" width="9" height="18" fill="#00ff99"/>
+  <rect class="cur" x="490" y="788" width="9" height="18" fill="#00ff99"/>
   </g>
 </svg>

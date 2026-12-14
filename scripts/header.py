@@ -84,7 +84,7 @@ def transient(y, cmd, delay):
 
 
 def full_prompt(y, delay):
-    """the live prompt: os_icon › dir › vcs › context, then ❯ and the cursor, all on one line"""
+    """the live prompt: os_icon › dir › vcs › context, then the cursor, all on one line"""
     top, bot = y - 16, y + 6
     x0 = 40
     x = x0 + 11
@@ -110,8 +110,7 @@ def full_prompt(y, delay):
          f'<polygon points="{x},{top} {x+11},{(top+bot)/2} {x},{bot}" fill="{BG236}"/>']
     g += parts
     x += 11 + 12
-    g.append(arrow(x, y))
-    g.append(f'<rect class="cur" x="{x+18}" y="{y-14}" width="9" height="18" fill="#00ff99"/>')
+    g.append(f'<rect class="cur" x="{x}" y="{y-14}" width="9" height="18" fill="#00ff99"/>')
     g.append("</g>")
     return "\n  ".join(g)
 

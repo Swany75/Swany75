@@ -7,117 +7,107 @@
   <a href="https://www.linkedin.com/in/juan-dalmau/"><img src="https://img.shields.io/badge/linkedin-Juan_Dalmau-4c7cff?style=for-the-badge&labelColor=121a22&logo=linkedin&logoColor=4c7cff" alt="LinkedIn"></a>
 </p>
 
-### `$ tree ~/homelab`
-
-> Self-hosting organized **by function, not by machine**: every service lives in its own LXC on Proxmox VE, storage sits on TrueNAS (RAIDZ2).
-
-```bash
-~/homelab
-├── streaming/     jellyfin · seerr
-├── automation/    sonarr · radarr · prowlarr · bazarr · qbittorrent · cleanuparr
-│                  └── quality profiles from TRaSH Guides via recyclarr (ES/CA audio first)
-├── monitoring/    prometheus · grafana · alertmanager · scrutiny  ──▶ discord alerts
-├── watchdog/      uptime-kuma on a recycled laptop   # nobody watches themselves
-├── backups/       daily → proxmox backup server (verified, restores tested) + zfs snapshots & scrubs
-├── security/      ssh certificates from my own CA (step-ca) · read-only tokens · no secrets in code
-└── hermes/        read-only AI agent on discord  # see below
-```
-
-### `$ cat ~/homelab/map`
-
-> Three machines: Proxmox VE runs the services, the Mac Mini runs Hermes and a recycled laptop watches everything from outside.
-
-<p align="center">
-  <img src="img/homelab/homelab.svg" width="700" alt="Homelab map: Proxmox VE runs one LXC per function: Prometheus and Grafana, Jellyfin and Seerr, the *arr stack and Proxmox Backup Server. Uptime Kuma on a laptop checks it from outside, and Hermes, an AI agent on the Mac Mini, reads it read-only.">
-</p>
-
-```diff
-# roadmap
-+ own network edge with OPNsense + Pi-hole
-+ internal HTTPS with Caddy + step-ca
-+ remote access over Tailscale
-+ encrypted off-site backup
-+ bigger NAS
-+ homelab-as-code: the whole thing in a repo
-```
-
-### `$ systemctl status hermes`
-
-```ini
-● hermes.service - read-only AI ops agent for the homelab
-     Loaded: loaded (~/homelab/hermes)
-     Active: active (running)
-      Tasks: daily health report · one diagnosis thread per alert · on-demand commands
-     Access: read-only tokens  # it can look, it can't touch
-        Via: discord
-```
-
 ### `$ ls ~/projects --featured`
 
-| | project | what it is |
-|---|---|---|
-| 🗡️ | [**OffSec-PyScripts**](https://github.com/Swany75/OffSec-PyScripts) | Python scripts for offensive security |
-| 🐧 | [**dotfiles**](https://github.com/Swany75/dotfiles) | My Linux setup: bspwm, Qtile, Cinnamon, KDE Plasma · plus an [Oh My Posh theme](https://github.com/Swany75/omp-swany-theme) |
-| 🏁 | **Hero Motorclub** *(private)* | One codebase serving several static sites: 4 languages, visual page editor, security audit & hardening, deployed on Cloudflare |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <!-- TODO: when the site is live, wrap the title and image in <a href="https://..."> -->
+      <h3>🏁 <b>Hero Motorclub</b> <sub><code>private</code></sub></h3>
+      <!-- optional cover: drop img/projects/hero.png and uncomment
+      <img src="img/projects/hero.png" width="100%" alt="Hero Motorclub">
+      <br><br>
+      -->
+      One codebase serving several static sites: 4 languages, visual page editor, security audit &amp; hardening, deployed on Cloudflare.
+      <br><br>
+      <img src="https://img.shields.io/badge/JavaScript-121a22?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
+      <img src="https://img.shields.io/badge/HTML5-121a22?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5">
+      <img src="https://img.shields.io/badge/Cloudflare-121a22?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare">
+    </td>
+    <td width="50%" valign="top">
+      <h3>🃏 <a href="https://github.com/Swany75/Memory"><b>Memory</b></a> <sub><code>public</code></sub></h3>
+      <!-- optional cover: drop img/projects/memory.png and uncomment
+      <img src="img/projects/memory.png" width="100%" alt="Memory">
+      <br><br>
+      -->
+      The Memory card game in Java with a graphical interface, built in Apache NetBeans for Programming II.
+      <br><br>
+      <img src="https://img.shields.io/badge/Java-121a22?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java">
+      <img src="https://img.shields.io/badge/NetBeans-121a22?style=for-the-badge&logo=apachenetbeanside&logoColor=1B6AC6" alt="NetBeans">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🗡️ <a href="https://github.com/Swany75/OffSec-PyScripts"><b>OffSec-PyScripts</b></a> <sub><code>public</code></sub></h3>
+      <!-- optional cover: drop img/projects/offsec.png and uncomment
+      <img src="img/projects/offsec.png" width="100%" alt="OffSec-PyScripts">
+      <br><br>
+      -->
+      Python scripts for offensive security. Final project of my Higher VET.
+      <br><br>
+      <img src="https://img.shields.io/badge/Python-121a22?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python">
+      <img src="https://img.shields.io/badge/Docker-121a22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker">
+    </td>
+    <td width="50%" valign="top">
+      <h3>🐧 <a href="https://github.com/Swany75/dotfiles"><b>dotfiles</b></a> <sub><code>public</code></sub></h3>
+      <!-- optional cover: drop img/projects/dotfiles.png and uncomment
+      <img src="img/projects/dotfiles.png" width="100%" alt="dotfiles">
+      <br><br>
+      -->
+      My Linux setup: bspwm, Qtile, Cinnamon, KDE Plasma. Plus an <a href="https://github.com/Swany75/omp-swany-theme">Oh My Posh theme</a>.
+      <br><br>
+      <img src="https://img.shields.io/badge/Bash-121a22?style=for-the-badge&logo=gnubash&logoColor=4EAA25" alt="Bash">
+      <img src="https://img.shields.io/badge/Lua-121a22?style=for-the-badge&logo=lua&logoColor=6B7FE8" alt="Lua">
+    </td>
+  </tr>
+</table>
 
 ### `$ cat ~/.stack`
 
-<code>[os]</code>&nbsp;
-<img src="https://img.shields.io/badge/Arch_Linux-121a22?style=for-the-badge&logo=archlinux&logoColor=16b290" alt="Arch Linux">
-<img src="https://img.shields.io/badge/Debian-121a22?style=for-the-badge&logo=debian&logoColor=16b290" alt="Debian">
-<img src="https://img.shields.io/badge/Windows-121a22?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzE2YjI5MCI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B" alt="Windows">
-<img src="https://img.shields.io/badge/FreeBSD-121a22?style=for-the-badge&logo=freebsd&logoColor=16b290" alt="FreeBSD">
+<img src="img/tags/os.svg" height="28" alt="os">
+<img src="https://img.shields.io/badge/Linux-121a22?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux">
+<img src="https://img.shields.io/badge/Windows-121a22?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwQTRFRiI%2BPHBhdGggZD0iTTAgMGgxMS40djExLjRIMHpNMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHpNMTIuNiAxMi42SDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B" alt="Windows">
+<img src="https://img.shields.io/badge/FreeBSD-121a22?style=for-the-badge&logo=freebsd&logoColor=E0393E" alt="FreeBSD">
+<img src="https://img.shields.io/badge/runit_·_OpenRC-121a22?style=for-the-badge&logo=linux&logoColor=9fb1c1" alt="runit · OpenRC">
 <br>
-<code>[infra]</code>&nbsp;
-<img src="https://img.shields.io/badge/Proxmox_VE-121a22?style=for-the-badge&logo=proxmox&logoColor=16b290" alt="Proxmox VE">
-<img src="https://img.shields.io/badge/LXC-121a22?style=for-the-badge" alt="LXC">
-<img src="https://img.shields.io/badge/TrueNAS_·_ZFS-121a22?style=for-the-badge&logo=truenas&logoColor=16b290" alt="TrueNAS · ZFS">
-<img src="https://img.shields.io/badge/Docker-121a22?style=for-the-badge&logo=docker&logoColor=16b290" alt="Docker">
-<img src="https://img.shields.io/badge/VirtualBox-121a22?style=for-the-badge&logo=virtualbox&logoColor=16b290" alt="VirtualBox">
-<img src="https://img.shields.io/badge/VMware-121a22?style=for-the-badge&logo=vmware&logoColor=16b290" alt="VMware">
-<img src="https://img.shields.io/badge/Ansible-121a22?style=for-the-badge&logo=ansible&logoColor=16b290" alt="Ansible">
+<img src="img/tags/infra.svg" height="28" alt="infra">
+<img src="https://img.shields.io/badge/Proxmox_VE-121a22?style=for-the-badge&logo=proxmox&logoColor=E57000" alt="Proxmox VE">
+<img src="https://img.shields.io/badge/PBS-121a22?style=for-the-badge&logo=proxmox&logoColor=E57000" alt="PBS">
+<img src="https://img.shields.io/badge/TrueNAS-121a22?style=for-the-badge&logo=truenas&logoColor=0095D5" alt="TrueNAS">
+<img src="https://img.shields.io/badge/Docker-121a22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker">
+<img src="https://img.shields.io/badge/Ansible-121a22?style=for-the-badge&logo=ansible&logoColor=EE0000" alt="Ansible">
+<img src="https://img.shields.io/badge/VMware-121a22?style=for-the-badge&logo=vmware&logoColor=8E9AA6" alt="VMware">
+<img src="https://img.shields.io/badge/VBox-121a22?style=for-the-badge&logo=virtualbox&logoColor=4F86D6" alt="VBox">
 <br>
-<code>[observe]</code>&nbsp;
-<img src="https://img.shields.io/badge/Prometheus-121a22?style=for-the-badge&logo=prometheus&logoColor=00ff99" alt="Prometheus">
-<img src="https://img.shields.io/badge/Alertmanager-121a22?style=for-the-badge&logo=prometheus&logoColor=00ff99" alt="Alertmanager">
-<img src="https://img.shields.io/badge/Grafana-121a22?style=for-the-badge&logo=grafana&logoColor=00ff99" alt="Grafana">
-<img src="https://img.shields.io/badge/Uptime_Kuma-121a22?style=for-the-badge&logo=uptimekuma&logoColor=00ff99" alt="Uptime Kuma">
+<img src="img/tags/net.svg" height="28" alt="net">
+<img src="https://img.shields.io/badge/Cisco_IOS-121a22?style=for-the-badge&logo=cisco&logoColor=1BA0D7" alt="Cisco IOS">
+<img src="https://img.shields.io/badge/OPNsense-121a22?style=for-the-badge&logo=opnsense&logoColor=D94F00" alt="OPNsense">
+<img src="https://img.shields.io/badge/WireGuard-121a22?style=for-the-badge&logo=wireguard&logoColor=D3343A" alt="WireGuard">
+<img src="https://img.shields.io/badge/Wireshark-121a22?style=for-the-badge&logo=wireshark&logoColor=2C9AD6" alt="Wireshark">
+<img src="https://img.shields.io/badge/Cloudflare-121a22?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare">
 <br>
-<code>[security]</code>&nbsp;
-<img src="https://img.shields.io/badge/step--ca_·_SSH_certs-121a22?style=for-the-badge" alt="step-ca · SSH certs">
-<img src="https://img.shields.io/badge/Python_offsec-121a22?style=for-the-badge&logo=python&logoColor=ff3f5f" alt="Python offsec">
-<img src="https://img.shields.io/badge/OSINT-121a22?style=for-the-badge" alt="OSINT">
-<img src="https://img.shields.io/badge/Hardening-121a22?style=for-the-badge" alt="Hardening">
+<!-- hidden for now
+<img src="img/tags/observe.svg" height="28" alt="observe">
+<img src="https://img.shields.io/badge/Prometheus-121a22?style=for-the-badge&logo=prometheus&logoColor=E6522C" alt="Prometheus">
+<img src="https://img.shields.io/badge/Grafana-121a22?style=for-the-badge&logo=grafana&logoColor=F46800" alt="Grafana">
+<img src="https://img.shields.io/badge/Uptime_Kuma-121a22?style=for-the-badge&logo=uptimekuma&logoColor=5CDD8B" alt="Uptime Kuma">
 <br>
-<code>[code]</code>&nbsp;
-<img src="https://img.shields.io/badge/Python-121a22?style=for-the-badge&logo=python&logoColor=4c7cff" alt="Python">
-<img src="https://img.shields.io/badge/Bash-121a22?style=for-the-badge&logo=gnubash&logoColor=4c7cff" alt="Bash">
-<img src="https://img.shields.io/badge/PowerShell-121a22?style=for-the-badge" alt="PowerShell">
-<img src="https://img.shields.io/badge/SQL-121a22?style=for-the-badge&logo=mysql&logoColor=4c7cff" alt="SQL">
-<img src="https://img.shields.io/badge/Java-121a22?style=for-the-badge&logo=openjdk&logoColor=4c7cff" alt="Java">
-<img src="https://img.shields.io/badge/JavaScript-121a22?style=for-the-badge&logo=javascript&logoColor=4c7cff" alt="JavaScript">
-<img src="https://img.shields.io/badge/PHP-121a22?style=for-the-badge&logo=php&logoColor=4c7cff" alt="PHP">
-<img src="https://img.shields.io/badge/HTML5-121a22?style=for-the-badge&logo=html5&logoColor=4c7cff" alt="HTML5">
-<img src="https://img.shields.io/badge/CSS-121a22?style=for-the-badge&logo=css&logoColor=4c7cff" alt="CSS">
-<img src="https://img.shields.io/badge/m68k_asm-121a22?style=for-the-badge" alt="m68k asm">
-<img src="https://img.shields.io/badge/Octave-121a22?style=for-the-badge&logo=octave&logoColor=4c7cff" alt="Octave">
+-->
+<img src="img/tags/code.svg" height="28" alt="code">
+<img src="https://img.shields.io/badge/Python-121a22?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python">
+<img src="https://img.shields.io/badge/Bash-121a22?style=for-the-badge&logo=gnubash&logoColor=4EAA25" alt="Bash">
+<img src="https://img.shields.io/badge/SQL-121a22?style=for-the-badge&logo=mysql&logoColor=F29111" alt="SQL">
+<img src="https://img.shields.io/badge/Java-121a22?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java">
+<img src="https://img.shields.io/badge/PHP-121a22?style=for-the-badge&logo=php&logoColor=8892BF" alt="PHP">
+<img src="https://img.shields.io/badge/JavaScript-121a22?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
+<img src="https://img.shields.io/badge/HTML5-121a22?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5">
+<img src="https://img.shields.io/badge/CSS-121a22?style=for-the-badge&logo=css&logoColor=9B6BD3" alt="CSS">
 <br>
-<code>[tools]</code>&nbsp;
-<img src="https://img.shields.io/badge/Git-121a22?style=for-the-badge&logo=git&logoColor=9fb1c1" alt="Git">
-<img src="https://img.shields.io/badge/Obsidian-121a22?style=for-the-badge&logo=obsidian&logoColor=9fb1c1" alt="Obsidian">
-<br>
-<code>[learning]</code>&nbsp;
-<img src="https://img.shields.io/badge/macOS-121a22?style=for-the-badge&logo=apple&logoColor=f6d365" alt="macOS">
-<img src="https://img.shields.io/badge/AWS-121a22?style=for-the-badge" alt="AWS">
-
-### `$ ls ~/certs`
-
-```bash
-~/certs
-├── cisco/        introduction-to-cybersecurity · python-essentials-1
-│                 network-defense  # EuroCyberRace 2024
-└── mastermind/   how-to-protect-yourself-online · intro-to-osint · intro-to-social-engineering
-```
+<img src="img/tags/tools.svg" height="28" alt="tools">
+<img src="https://img.shields.io/badge/Git-121a22?style=for-the-badge&logo=git&logoColor=F05032" alt="Git">
+<img src="https://img.shields.io/badge/GitHub-121a22?style=for-the-badge&logo=github&logoColor=E6F1FF" alt="GitHub">
+<img src="https://img.shields.io/badge/Neovim-121a22?style=for-the-badge&logo=neovim&logoColor=57A143" alt="Neovim">
+<img src="https://img.shields.io/badge/Obsidian-121a22?style=for-the-badge&logo=obsidian&logoColor=9F7AEA" alt="Obsidian">
 
 ---
 
