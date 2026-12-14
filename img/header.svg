@@ -13,11 +13,11 @@
   </defs>
   <style>
     text { font-family: 'Hack Nerd Font','Hack','JetBrains Mono','Source Code Pro',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 15px; }
-    .f { opacity: 0; animation: in .4s ease forwards; }
-    @keyframes in { to { opacity: 1; } }
+    .f { animation: in .4s ease backwards; }
+    @keyframes in { from { opacity: 0; } }
     .cur { animation: blink 1.1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .f { animation: none; opacity: 1; } .cur { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .f { animation: none; } .cur { animation: none; } }
   </style>
   <g clip-path="url(#win)">
     <rect width="900" height="390" fill="#0b0f14"/>
