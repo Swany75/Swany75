@@ -30,21 +30,41 @@ BG236, F244, F246, F255 = "#303030", "#808080", "#949494", "#eeeeee"
 C31, C39, C76, C180 = "#0087af", "#00afff", "#5fd700", "#d7af87"
 OS_ICON, SUBSEP, BRANCH = "\uf31a", "\ue0b1", "\uf126"  # nerd font: linux-tux, powerline soft divider, branch
 
-TUX = [  # neofetch's Linux logo: k outline, w white, y yellow
-    ("        #####          ", "        kkkkk          "),
-    ("       #######         ", "       kkkkkkk         "),
-    ("       ##O#O##         ", "       kkwkwkk         "),
-    ("       #######         ", "       kyyyyyk         "),
-    ("     ###########       ", "     kkwwyyywwkk       "),
-    ("    #############      ", "    kwwwwwwwwwwkk      "),
-    ("   ###############     ", "   kwwwwwwwwwwwwkk     "),
-    ("   ################    ", "   kwwwwwwwwwwwwkkk    "),
-    ("  #################    ", "  yykwwwwwwwwwwwkky    "),
-    ("#####################  ", "yyyyyykwwwwwwwkyyyyyy  "),
-    ("#####################  ", "yyyyyyykwwwwwkyyyyyyy  "),
-    ("  #################    ", "  yyyyykkkkkkkyyyyy    "),
-]
-TUX_C = {"k": "#6b7785", "w": "#e6f1ff", "y": "#f6d365"}
+# Tux (Larry Ewing's Linux mascot) as pixel art: every text row holds two pixel
+# rows drawn with the half-block glyphs. . empty, K body, H shine, W white,
+# P pupil, Y yellow, O orange shade
+TUX = """
+........KKKKKK........
+.......KKKKKKKK.......
+......KKHHKKKKKK......
+......KHKKKKKKKK......
+......KWWWKKWWWK......
+......KWPWKKWPWK......
+......KWPWKKWPWK......
+......KKWKKKKWKK......
+......KKYYYYYYKK......
+.....KYYYYYYYYYYK.....
+.....KKOYYYYYYOKK.....
+....KKKWWOOOOWWKKK....
+....KKWWWWWWWWWWKK....
+...KKKWWWWWWWWWWKKK...
+...KKWWWWWWWWWWWWKK...
+..KKKWWWWWWWWWWWWKKK..
+..KKWWWWWWWWWWWWWWKK..
+.KKKWWWWWWWWWWWWWWKKK.
+.KHKWWWWWWWWWWWWWWKHK.
+KKHKWWWWWWWWWWWWWWKHKK
+KKKWWWWWWWWWWWWWWWWKKK
+KKKWWWWWWWWWWWWWWWWKKK
+.KKWWWWWWWWWWWWWWWWKK.
+.KKWWWWWWWWWWWWWWWWKK.
+YYYKWWWWWWWWWWWWWWKYYY
+YYYYKWWWWWWWWWWWWKYYYY
+YYYYYKKWWWWWWWWKKYYYYY
+OYYYYYKKKKKKKKKKYYYYYO
+.OOOOO..........OOOOO.
+""".split()
+TUX_C = {"K": "#3a4452", "H": "#6b7785", "W": "#e6f1ff", "P": "#0b0f14", "Y": "#f6d365", "O": "#e09b3d"}
 
 INFO = [
     ("Name", "Juan Dalmau (aka Swany)"),
@@ -159,14 +179,23 @@ def build(font_css):
     P.append(f'  <text x="{W/2}" y="282" text-anchor="middle" class="f" fill="#e6f1ff" style="font-size:22px;letter-spacing:6px;animation-delay:1s">JUAN DALMAU</text>')
     P.append(f'  <rect x="{W/2-60}" y="296" width="120" height="2" fill="url(#wave)" class="f" style="animation-delay:1s"/>')
     P.append("  " + transient(342, "neofetch", 1.4))
-    # Tux, one <text> per glyph so it lines up in any renderer
+    # Tux, one <text> per glyph so it lines up in any renderer. At 15px the
+    # Hack block glyphs are 9 wide and 18 tall: one cell = two square pixels.
     tlh = 18
-    ty = NY - 8 + (lines * LH - len(TUX) * tlh) // 2
-    P.append('  <g class="f" style="animation-delay:1.8s" font-weight="bold">')
-    for r, (s, c) in enumerate(TUX):
-        for i, ch in enumerate(s):
-            if ch != " ":
-                P.append("    " + text(60 + i * CW, ty + r * tlh, ch, TUX_C[c[i]]))
+    rows = [(TUX[i], TUX[i + 1] if i + 1 < len(TUX) else "." * len(TUX[i])) for i in range(0, len(TUX), 2)]
+    ty = NY - 8 + (lines * LH - len(rows) * tlh) // 2
+    tx = 60 + (230 - len(TUX[0]) * CW) // 2
+    P.append('  <g class="f" style="animation-delay:1.8s" stroke-width=".7">')
+    for r, (top, bot) in enumerate(rows):
+        for i, (t, b) in enumerate(zip(top, bot)):
+            x, y = tx + i * CW, ty + r * tlh
+            if t == b != ".":
+                P.append("    " + text(x, y, "\u2588", TUX_C[t]).replace(" fill=", f' stroke="{TUX_C[t]}" fill='))
+                continue
+            if t != ".":
+                P.append("    " + text(x, y, "\u2580", TUX_C[t]).replace(" fill=", f' stroke="{TUX_C[t]}" fill='))
+            if b != ".":
+                P.append("    " + text(x, y, "\u2584", TUX_C[b]).replace(" fill=", f' stroke="{TUX_C[b]}" fill='))
     P.append("  </g>")
     X = 300
     P.append(f'  <text x="{X}" y="{NY}" class="f" style="animation-delay:1.9s"><tspan class="k">swany</tspan><tspan class="m">@</tspan><tspan class="k">github</tspan></text>')
