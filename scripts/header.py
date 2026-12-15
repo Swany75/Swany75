@@ -69,7 +69,7 @@ TUX_C = {"K": "#3a4452", "H": "#6b7785", "W": "#e6f1ff", "P": "#0b0f14", "Y": "#
 INFO = [
     ("Name", "Juan Dalmau (aka Swany)"),
     ("Uptime", "21 years"),
-    ("OS", "Arch Linux · Debian · Windows · BSD"),
+    ("OS", "Linux · Windows · FreeBSD"),
     ("Role", "Systems & Network Administrator (Higher VET)"),
     ("Studying", "Computer Engineering · university, 2024 — now"),
     ("Experience", "Critical Software '23–24 · IES Manacor '21–22"),
@@ -184,7 +184,7 @@ def build(font_css):
     tlh = 18
     rows = [(TUX[i], TUX[i + 1] if i + 1 < len(TUX) else "." * len(TUX[i])) for i in range(0, len(TUX), 2)]
     ty = NY - 8 + (lines * LH - len(rows) * tlh) // 2
-    tx = 60 + (230 - len(TUX[0]) * CW) // 2
+    tx = 42 + (230 - len(TUX[0]) * CW) // 2
     P.append('  <g class="f" style="animation-delay:1.8s" stroke-width=".7">')
     for r, (top, bot) in enumerate(rows):
         for i, (t, b) in enumerate(zip(top, bot)):

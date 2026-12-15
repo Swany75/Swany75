@@ -123,10 +123,10 @@
 
 ---
 
-<h3 align="center"><code>$ cat /dev/koi</code></h3>
+### `$ cat /dev/koi`
 
 <p align="center">
   <img src="koi/koi.gif" width="420" alt="My koi, drawn from my GitHub activity">
   <br>
-  <sub>🐟 a pixel koi redrawn every night from my public GitHub activity:<br>languages color it, contributions grow it, streaks mark it.</sub>
+  <sub>🐟 a pixel koi redrawn every night from my public GitHub activity: languages color it, contributions grow it, streaks mark it.</sub>
 </p>
