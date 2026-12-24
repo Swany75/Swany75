@@ -128,5 +128,7 @@
 <p align="center">
   <img src="koi/koi.gif" width="420" alt="My koi, drawn from my GitHub activity">
   <br>
-  <sub>🐟 a pixel koi redrawn every night from my public GitHub activity: languages color it, contributions grow it, streaks mark it.</sub>
+  <img src="koi/status.svg" width="420" alt="How the koi is doing today">
+  <br>
+  <sub>🐟 a pixel koi fed by my commits: languages color it, contributions grow it, streaks mark it, and it changes skin with the season. Its pond shows how well I look after it.</sub>
 </p>

@@ -2,11 +2,12 @@ name: Koi
 
 on:
   schedule:
-    - cron: "20 0 * * *"
+    - cron: "20 0,6,12,18 * * *"
   workflow_dispatch:
   push:
     paths:
       - .github/workflows/koi.yml
+      - koi/estanque.py
 
 permissions:
   contents: write
@@ -20,15 +21,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: |
+          pip install --quiet --require-hashes --only-binary :all: -r koi/requirements.txt
+
+      - id: season
+        run: |
+          echo "body=$(python koi/estanque.py cuerpo)" >> "$GITHUB_OUTPUT"
+
       - uses: yalongwastaken/git-koi@v1
         with:
-          body: white
-          output-dir: koi
+          body: ${{ steps.season.outputs.body }}
+          output-dir: koi-build
+
+      # If this fails, the koi above is used as it is
+      - name: Count the work that is not in a public repository
+        continue-on-error: true
+        env:
+          BODY: ${{ steps.season.outputs.body }}
+        run: |
+          python koi/estanque.py votos "$RUNNER_TEMP/koi-snapshot.json"
+          git-koi render "$RUNNER_TEMP/koi-snapshot.json" --output-dir "$RUNNER_TEMP/koi-votes" --body "$BODY"
+          cp "$RUNNER_TEMP/koi-votes/koi.gif" koi-build/koi.gif
+
+      - name: Paint the pond
+        run: |
+          curl -sf --max-time 20 --max-filesize 4096 -o "$RUNNER_TEMP/estado.json" \
+            https://raw.githubusercontent.com/Swany75/koi-estado/main/estado.json || rm -f "$RUNNER_TEMP/estado.json"
+          python koi/estanque.py pintar koi-build/koi.gif "$RUNNER_TEMP/estado.json" koi ||
+            cp koi-build/koi.gif koi/koi.gif
 
       - name: Commit the koi if it changed
-        shell: bash
         run: |
-          git add koi/koi.gif
+          git add koi/*.gif koi/status.svg
           if git diff --cached --quiet; then
             echo "Koi unchanged."
             exit 0
