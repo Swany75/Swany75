@@ -47,11 +47,19 @@ jobs:
           git-koi render "$RUNNER_TEMP/koi-snapshot.json" --output-dir "$RUNNER_TEMP/koi-votes" --body "$BODY"
           cp "$RUNNER_TEMP/koi-votes/koi.gif" koi-build/koi.gif
 
+      # Private: read with a key that only opens that repository. If it fails, plain koi
+      - name: Read how the koi is doing
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: Swany75/koi-estado
+          ssh-key: ${{ secrets.KOI_ESTADO_KEY }}
+          persist-credentials: false
+          path: koi-estado
+
       - name: Paint the pond
         run: |
-          curl -sf --max-time 20 --max-filesize 4096 -o "$RUNNER_TEMP/estado.json" \
-            https://raw.githubusercontent.com/Swany75/koi-estado/main/estado.json || rm -f "$RUNNER_TEMP/estado.json"
-          python koi/estanque.py pintar koi-build/koi.gif "$RUNNER_TEMP/estado.json" koi ||
+          python koi/estanque.py pintar koi-build/koi.gif koi-estado/estado.json koi ||
             cp koi-build/koi.gif koi/koi.gif
 
       - name: Commit the koi if it changed
