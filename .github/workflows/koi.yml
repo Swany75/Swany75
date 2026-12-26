@@ -7,7 +7,7 @@ on:
   push:
     paths:
       - .github/workflows/koi.yml
-      - koi/estanque.py
+      - koi/*.py
 
 permissions:
   contents: write
